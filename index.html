@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<!--
+  FitRooster survey page.
+
+  Live at https://garcha-png.github.io/fitrooster/ (GitHub Pages).
+  If the site moves to its own domain, replace https://garcha-png.github.io/fitrooster
+  in the canonical, og:url and og:image tags below (link previews need a full URL for og-image.png).
+
+  Images: put these next to this file. Until a file exists, its spot is left out of the page.
+    logo.png, mascot.png, step-1.png, step-2.png, step-3.png, guide.png, early-access.png,
+    plus favicon.png and og-image.png (not shown on the page).
+  To see a dashed box with the file name where each missing image goes, change data-placeholders="hide" on <body> to "show".
+
+  Tracking: QR codes should point to this page with ?src=event1, ?src=event2 or ?src=event3.
+  That value goes into the survey's Source question. Anything else (or nothing) counts as "website".
+-->
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitRooster: Better Matches, Better Fitness</title>
+<meta name="description" content="Our mission is to make hiring a personal trainer more trustworthy for clients, and more predictable and fair for trainers.">
+<meta name="theme-color" content="#FACC15">
+<link rel="canonical" href="https://garcha-png.github.io/fitrooster/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FitRooster">
+<meta property="og:title" content="FitRooster: Better Matches, Better Fitness">
+<meta property="og:description" content="Our mission is to make hiring a personal trainer more trustworthy for clients, and more predictable and fair for trainers.">
+<meta property="og:url" content="https://garcha-png.github.io/fitrooster/">
+<meta property="og:image" content="https://garcha-png.github.io/fitrooster/og-image.png">
+<meta property="og:image:alt" content="FitRooster: Better Matches, Better Fitness">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Poppins:wght@700&display=swap">
+
+<style>
+  :root {
+    --yolk: #FACC15;
+    --red: #D7261E;
+    --red-dark: #B41E17;
+    --orange: #F97316;
+    --ink: #111111;
+    --ink-2: #3D3D3D;
+    --line: #EFE8D8;
+    --sun: #FFF1BF;
+    --cream: #FFFAEB;
+    --radius: 20px;
+    --shadow: 0 1px 2px rgba(17, 17, 17, .06), 0 12px 28px -18px rgba(17, 17, 17, .4);
+    --egg: 50% 50% 50% 50% / 58% 58% 42% 42%;
+    --head: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --body: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0;
+    background: var(--yolk);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--red));
+  }
+  [hidden] { display: none !important; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 {
+    font-family: var(--head);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .nowrap { white-space: nowrap; }
+  .i { width: 1em; height: 1em; flex: none; }
+
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .narrow > * { max-width: 720px; }
+  @media (min-width: 860px) { .wrap { padding: 0 32px; } }
+
+  /* ---------- Image slots: real image if the file exists, otherwise a dashed box with its file name ---------- */
+  .slot { position: relative; }
+  .slot > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+  .ph {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+    border: 2px dashed rgba(17, 17, 17, .5);
+    border-radius: 14px;
+    background: repeating-linear-gradient(-45deg, #FFF6D2 0 12px, #FFFDF4 12px 24px);
+    color: var(--ink);
+    text-align: center;
+  }
+  .slot.missing > .ph { display: flex; }
+  [data-placeholders="hide"] .slot.missing { display: none; }
+  .ph-icon { width: 24px; height: 24px; color: var(--ink-2); }
+  .ph-file { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: 0.9375rem; }
+
+  /* ---------- Header ---------- */
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+  }
+  .trainer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .trainer-link:hover { text-decoration-thickness: 2px; }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    text-decoration: none;
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+  .slot-logo { width: 36px; height: 36px; flex: none; }
+  .slot-logo .ph { padding: 0; border-radius: 50%; }
+  .slot-logo .ph-file { font-size: 0.5625rem; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .15s ease, transform .15s ease;
+  }
+  .btn .i { width: 20px; height: 20px; }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 10px 22px -12px rgba(17, 17, 17, .55);
+  }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-secondary {
+    min-height: 52px;
+    background: #fff;
+    color: var(--red);
+    border: 2px solid var(--red);
+  }
+  .btn-secondary:hover { background: #FFF1F0; }
+
+  .reassure {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .reassure li { display: inline-flex; align-items: center; gap: 6px; }
+  .reassure .i { width: 18px; height: 18px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 6px 0 22px; }
+  .hero-grid { display: grid; gap: 14px; }
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--red);
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  h1 { font-size: clamp(1.875rem, 1.2rem + 3.4vw, 3.5rem); }
+  .hl {
+    background: linear-gradient(transparent 60%, #fff 60%, #fff 90%, transparent 90%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 .04em;
+  }
+  .mission { margin-top: 12px; color: var(--ink-2); max-width: 32em; }
+  .mission strong { color: var(--ink); }
+  .btn-hero { width: 100%; margin-top: 20px; }
+
+  .slot-hero { order: -1; width: 84px; height: 84px; }
+  .slot-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 9%;
+    border-radius: var(--egg);
+    background: #fff;
+  }
+  .slot-hero .ph { inset: 0 9%; border-radius: var(--egg); padding: 0; }
+  @media (max-width: 859px) {
+    .slot-hero .ph-icon { display: none; }
+    .slot-hero .ph-file { font-size: 0.625rem; }
+  }
+
+  @media (min-width: 600px) {
+    .btn-hero { width: auto; }
+    .hero .reassure { justify-content: flex-start; }
+  }
+  @media (min-width: 860px) {
+    .hero { padding: 32px 0 44px; }
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      align-items: center;
+      gap: 48px;
+    }
+    .slot-hero { order: 0; width: 100%; max-width: 420px; height: auto; aspect-ratio: 1; justify-self: end; }
+    .eyebrow { font-size: 0.9375rem; margin-bottom: 16px; }
+    .mission { font-size: 1.1875rem; margin-top: 18px; }
+    .btn-hero { margin-top: 28px; min-height: 60px; font-size: 1.1875rem; padding: 16px 32px; }
+  }
+
+  /* ---------- Trust strip ---------- */
+  .trust-list {
+    list-style: none;
+    margin: 0;
+    padding: 16px 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 8px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .trust-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+  .trust-list strong { color: var(--ink); font-weight: 600; }
+  @media (min-width: 600px) {
+    .trust-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 860px) {
+    .trust-list { padding: 20px 8px; gap: 0; }
+    .trust-list li {
+      flex-direction: row;
+      gap: 12px;
+      padding: 0 16px;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .trust-list li + li { border-left: 1px solid var(--line); }
+  }
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--sun);
+    color: var(--red);
+  }
+  .badge .i { width: 22px; height: 22px; }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 32px 0; }
+  @media (min-width: 860px) { .section { padding: 56px 0; } }
+  h2 { font-size: clamp(1.625rem, 1.15rem + 2vw, 2.375rem); }
+  .body-text { margin-top: 12px; color: var(--ink-2); }
+  @media (min-width: 860px) { .body-text { font-size: 1.125rem; } }
+  .section .btn-secondary { margin-top: 18px; }
+
+  /* ---------- Why ---------- */
+  .chips {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #fff;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .chips .i { width: 20px; height: 20px; color: var(--red); }
+
+  /* ---------- Steps ---------- */
+  .pill {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: .02em;
+  }
+  .steps {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .step {
+    overflow: hidden;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .slot-step { aspect-ratio: 16 / 9; background: var(--cream); }
+  .slot-step .ph { inset: 10px; }
+  .step-body { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+  .step-num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+  .step:nth-child(1) .step-num { background: var(--yolk); color: var(--ink); }
+  .step:nth-child(2) .step-num { background: var(--orange); color: var(--ink); }
+  .step:nth-child(3) .step-num { background: var(--red); color: #fff; }
+  .step-body p { font-weight: 500; line-height: 1.45; }
+  .check-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .check-note .i { width: 26px; height: 26px; color: var(--yolk); }
+  @media (min-width: 860px) {
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+    .slot-step { aspect-ratio: 4 / 3; }
+    .step-body { padding: 20px 22px; }
+    .step-body p { font-size: 1.0625rem; }
+    .check-note { margin-top: 20px; padding: 18px 24px; font-size: 1.0625rem; }
+  }
+
+  /* ---------- What you get ---------- */
+  .cards { display: grid; gap: 14px; margin-top: 18px; }
+  @media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; } }
+  .card {
+    overflow: hidden;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .slot-card { aspect-ratio: 16 / 9; background: var(--cream); }
+  .slot-card > img { object-fit: cover; }
+  .slot-card .ph { inset: 10px; }
+  .card-body { padding: 18px 20px 20px; }
+  @media (min-width: 860px) { .card-body { padding: 22px 26px 26px; } }
+  .card h3 { font-size: 1.25rem; }
+  .card p { margin-top: 4px; color: var(--ink-2); }
+  .card .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--cream);
+    border: 1px solid #F3E3AE;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .card .tag .i { width: 16px; height: 16px; }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    margin-top: 16px;
+    padding: 2px 18px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 860px) { .faq { padding: 4px 26px; } }
+  .faq details + details { border-top: 1px solid var(--line); }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    padding: 16px 0;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: var(--red); }
+  .plus {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--sun);
+    color: var(--ink);
+    transition: transform .2s ease;
+  }
+  .plus .i { width: 18px; height: 18px; }
+  .faq details[open] .plus { transform: rotate(45deg); }
+  .answer { padding: 0 0 18px; color: var(--ink-2); max-width: 38em; }
+  .questions { margin-top: 14px; color: var(--ink-2); }
+  .questions a {
+    padding: 13px 0;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Closing ask ---------- */
+  .closing { text-align: center; padding-top: 0; }
+  .closing .narrow > * { margin-left: auto; margin-right: auto; }
+  .closing .btn-primary { margin-top: 20px; }
+  @media (max-width: 599px) { .closing .btn-primary { width: 100%; } }
+  @media (min-width: 860px) { .closing { padding-top: 0; } }
+
+  /* ---------- Trainers ---------- */
+  .trainers { padding: 0 0 32px; scroll-margin-top: 12px; }
+  .trainer-card {
+    padding: 24px 20px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .trainer-card .badge { margin: 0 auto 12px; }
+  .trainer-card h2 { font-size: clamp(1.375rem, 1.1rem + 1.4vw, 1.875rem); }
+  .trainer-email { margin-top: 10px; color: var(--ink-2); }
+  .trainer-email a {
+    padding: 13px 0;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 860px) {
+    .trainers { padding-bottom: 56px; }
+    .trainer-card { padding: 28px 32px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .trainers:target .trainer-card { animation: flash 1.8s ease-out; }
+  }
+  @keyframes flash { from { box-shadow: 0 0 0 6px var(--red); } to { box-shadow: var(--shadow); } }
+
+  /* ---------- Footer ---------- */
+  .site-footer {
+    padding: 20px 0 28px;
+    border-top: 1px solid rgba(17, 17, 17, .15);
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    text-align: center;
+  }
+</style>
+</head>
+<body data-placeholders="hide">
+
+<!-- Icon set (decorative, referenced with <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 20 20">
+    <circle cx="10" cy="10" r="10" fill="#111"/>
+    <path d="M6 10.4l2.6 2.6L14.2 7.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 12c0 3.6-3.6 6.5-8 6.5-1.1 0-2.2-.2-3.1-.5L4 19.5l1.3-3.6C4.5 14.8 4 13.4 4 12c0-3.6 3.6-6.5 8-6.5s8 2.9 8 6.5z"/>
+      <path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l7.5 3v5.5c0 4.5-3.2 7.9-7.5 9.5-4.3-1.6-7.5-5-7.5-9.5V6L12 3z"/>
+      <path d="M8.8 12.2l2.2 2.2 4.3-4.6"/>
+    </g>
+  </symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 2.5l3 3-3 3"/>
+      <path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/>
+      <path d="M7 21.5l-3-3 3-3"/>
+      <path d="M20 12.5v1a5 5 0 0 1-5 5H4"/>
+    </g>
+  </symbol>
+  <symbol id="i-users" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="3.5"/>
+      <path d="M2.5 20c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6"/>
+      <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .8 3.2 2.9 3.5 5.7"/>
+    </g>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="M16 16l4.5 4.5"/>
+    </g>
+  </symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24">
+    <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7.5V12l3 2"/>
+    </g>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24">
+    <path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-image" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <circle cx="9" cy="10" r="2"/>
+      <path d="M21 16l-5-5-9 9"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="slot slot-logo">
+        <img src="logo.png" alt="" width="36" height="36" onerror="this.parentNode.classList.add('missing');this.remove()">
+        <span class="ph" aria-hidden="true"><span class="ph-file">logo</span></span>
+      </span>
+      <span>FitRooster</span>
+    </a>
+    <a class="trainer-link" href="#trainers">Are you a trainer?</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- Branding + mission + ask -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Better Matches, Better Fitness.</p>
+        <h1 id="hero-title">Find a personal trainer who <span class="hl">actually fits you</span>.</h1>
+        <p class="mission"><strong>Our mission</strong> is to make hiring a personal trainer more trustworthy for clients, and more predictable and fair for trainers.</p>
+        <a class="btn btn-primary btn-hero" data-form href="https://docs.google.com/forms/d/e/1FAIpQLSdj-e2knO8Lfhto9UITt9wt4YCV0qZwejsfe86p5VJJ2AXPuw/viewform?usp=pp_url&amp;entry.1551850701=website" target="_blank" rel="noopener">
+          Take the 1-minute survey
+          <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <ul class="reassure" role="list">
+          <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Anonymous responses</li>
+          <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>No sales pitch</li>
+        </ul>
+      </div>
+      <div class="slot slot-hero">
+        <img src="mascot.png" alt="The FitRooster mascot" width="800" height="800" onerror="this.parentNode.classList.add('missing');this.remove()">
+        <div class="ph" aria-hidden="true">
+          <svg class="i ph-icon" focusable="false"><use href="#i-image"/></svg>
+          <span class="ph-file">mascot.png</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="trust" aria-label="Why you can trust FitRooster">
+    <div class="wrap">
+      <ul class="trust-list" role="list">
+        <li>
+          <span class="badge"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span>
+          <span>Talked with <strong>25+ GTA personal trainers</strong></span>
+        </li>
+        <li>
+          <span class="badge"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>
+          <span>Talked with <strong>2 people looking for a trainer</strong></span>
+        </li>
+        <li>
+          <span class="badge"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span>
+          <span><strong>Certified, insured</strong> trainers only</span>
+        </li>
+        <li>
+          <span class="badge"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-repeat"/></svg></span>
+          <span>Only clients who <strong>want to keep training</strong></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- The problem -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap narrow">
+      <h2 id="why-title">Finding a trainer is harder than it should be.</h2>
+      <p class="body-text">Most people go by:</p>
+      <ul class="chips" role="list">
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Back-and-forth DMs on social media</li>
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>A Google search</li>
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-dumbbell"/></svg>Their gym</li>
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Suggestions from friends</li>
+      </ul>
+      <p class="body-text">None of these tell you who’s actually good before you pay. We’re fixing that.</p>
+      <a class="btn btn-secondary" data-form href="https://docs.google.com/forms/d/e/1FAIpQLSdj-e2knO8Lfhto9UITt9wt4YCV0qZwejsfe86p5VJJ2AXPuw/viewform?usp=pp_url&amp;entry.1551850701=website" target="_blank" rel="noopener">
+        Share your experience
+        <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- How it will work -->
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <span class="pill">Being piloted soon</span>
+      <h2 id="how-title">How it will work</h2>
+      <ol class="steps" role="list">
+        <li class="step">
+          <div class="slot slot-step">
+            <img src="step-1.png" alt="" width="800" height="600" onerror="this.parentNode.classList.add('missing');this.remove()">
+            <div class="ph" aria-hidden="true">
+              <svg class="i ph-icon" focusable="false"><use href="#i-image"/></svg>
+              <span class="ph-file">step-1.png</span>
+            </div>
+          </div>
+          <div class="step-body">
+            <span class="step-num" aria-hidden="true">1</span>
+            <p>Share your goals, area and schedule.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="slot slot-step">
+            <img src="step-2.png" alt="" width="800" height="600" onerror="this.parentNode.classList.add('missing');this.remove()">
+            <div class="ph" aria-hidden="true">
+              <svg class="i ph-icon" focusable="false"><use href="#i-image"/></svg>
+              <span class="ph-file">step-2.png</span>
+            </div>
+          </div>
+          <div class="step-body">
+            <span class="step-num" aria-hidden="true">2</span>
+            <p>Meet independent trainers near you who fit.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="slot slot-step">
+            <img src="step-3.png" alt="" width="800" height="600" onerror="this.parentNode.classList.add('missing');this.remove()">
+            <div class="ph" aria-hidden="true">
+              <svg class="i ph-icon" focusable="false"><use href="#i-image"/></svg>
+              <span class="ph-file">step-3.png</span>
+            </div>
+          </div>
+          <div class="step-body">
+            <span class="step-num" aria-hidden="true">3</span>
+            <p>Book your first session directly.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="check-note">
+        <svg class="i" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
+        Every trainer will be checked for certification and insurance.
+      </p>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="section" aria-labelledby="get-title">
+    <div class="wrap">
+      <h2 id="get-title">What you get for helping our mission</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="slot slot-card">
+            <img src="guide.png" alt="Cover of the free guide" width="1200" height="675" onerror="this.parentNode.classList.add('missing');this.remove()">
+            <div class="ph" aria-hidden="true">
+              <svg class="i ph-icon" focusable="false"><use href="#i-image"/></svg>
+              <span class="ph-file">guide.png</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Free guide</h3>
+            <p>What to check before you hire a trainer.</p>
+            <p class="tag"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Right after the survey</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="slot slot-card">
+            <img src="early-access.png" alt="" width="1200" height="675" onerror="this.parentNode.classList.add('missing');this.remove()">
+            <div class="ph" aria-hidden="true">
+              <svg class="i ph-icon" focusable="false"><use href="#i-image"/></svg>
+              <span class="ph-file">early-access.png</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Early access</h3>
+            <p>Be first to try FitRooster.</p>
+            <p class="tag">Optional</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap narrow">
+      <h2 id="faq-title">FAQs</h2>
+      <div class="faq">
+        <details>
+          <summary>Is this trying to sell me something?<span class="plus" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>No. The survey is just questions about your own experience.</p></div>
+        </details>
+        <details>
+          <summary>What happens to my answers?<span class="plus" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>They’re only used to build FitRooster. If you leave contact info, it’s only used to reach you about FitRooster. Never sold or shared.</p></div>
+        </details>
+        <details>
+          <summary>Who checks the trainers?<span class="plus" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>We do. Every trainer is manually verified and approved before their profile is listed.</p></div>
+        </details>
+      </div>
+      <p class="questions">Other questions? Email <a href="mailto:guntaas880@gmail.com">guntaas880@gmail.com</a>. We reply within 72 hours.</p>
+    </div>
+  </section>
+
+  <!-- Closing ask -->
+  <section class="section closing" aria-labelledby="closing-title">
+    <div class="wrap narrow">
+      <h2 id="closing-title">Now… got a minute?</h2>
+      <a class="btn btn-primary" data-form href="https://docs.google.com/forms/d/e/1FAIpQLSdj-e2knO8Lfhto9UITt9wt4YCV0qZwejsfe86p5VJJ2AXPuw/viewform?usp=pp_url&amp;entry.1551850701=website" target="_blank" rel="noopener">
+        Take the 1-minute survey
+        <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <ul class="reassure" role="list">
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Anonymous responses</li>
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>No sales pitch</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Trainers -->
+  <section id="trainers" class="trainers" aria-labelledby="trainers-title">
+    <div class="wrap">
+      <div class="trainer-card">
+        <span class="badge"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-dumbbell"/></svg></span>
+        <h2 id="trainers-title">Are you a trainer? We need your opinion.</h2>
+        <p class="trainer-email">Connect with us at <a href="mailto:guntaas880@gmail.com?subject=FitRooster%3A%20a%20trainer%27s%20opinion">guntaas880@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 FitRooster · <span class="nowrap">Better Matches, Better Fitness</span></p>
+  </div>
+</footer>
+
+<script>
+  // Puts the ?src= value from this page's URL into the survey's Source question,
+  // so responses show where people came from. Unknown or missing values count as "website".
+  (function () {
+    var SOURCE_FIELD = "entry.1551850701";
+    var SOURCES = ["website", "event1", "event2", "event3"]; // keep in step with the form's Source options
+
+    var src = (new URLSearchParams(window.location.search).get("src") || "").trim().toLowerCase();
+    if (SOURCES.indexOf(src) === -1) src = "website";
+
+    document.querySelectorAll("a[data-form]").forEach(function (link) {
+      try {
+        var url = new URL(link.getAttribute("href"));
+        url.searchParams.set(SOURCE_FIELD, src);
+        link.href = url.toString();
+      } catch (e) { /* leave the link as it is */ }
+    });
+  })();
+</script>
+</body>
+</html>
